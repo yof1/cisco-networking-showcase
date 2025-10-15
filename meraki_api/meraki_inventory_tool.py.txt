@@ -1,0 +1,30 @@
+"""
+Meraki Inventory Tool (example)
+This script demonstrates how one might query the Meraki Dashboard API.
+It contains NO real API keys or organization IDs — placeholders only.
+The script prints sample output so readers can see expected results.
+"""
+
+import time
+
+# Placeholder values
+MERAKI_API_KEY = "REPLACE_WITH_API_KEY"
+ORG_ID = "REPLACE_WITH_ORG_ID"
+
+def fetch_inventory(api_key, org_id):
+    # Returns mocked data for demonstration
+    time.sleep(0.5)
+    return [
+        {"name": "MS-Demo-Switch-1", "model": "MS120-24", "serial": "Q2XX-XXXX-XXXX"},
+        {"name": "MS-Demo-Switch-2", "model": "MS225-48", "serial": "Q2YY-YYYY-YYYY"},
+    ]
+
+def main():
+    print("Fetching Meraki inventory (mock)...\n")
+    inventory = fetch_inventory(MERAKI_API_KEY, ORG_ID)
+    for dev in inventory:
+        print(f"Device: {dev['name']} | Model: {dev['model']} | Serial: {dev['serial']}")
+    print("\nDone. (This is sample output; replace placeholders to run against a real org.)")
+
+if __name__ == '__main__':
+    main()

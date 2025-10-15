@@ -1,0 +1,44 @@
+# 03 - Catalyst 9300 (Layer 1 & Layer 2 Focus)
+
+## Physical & PoE checks
+show version
+show switch
+show power inline
+show module
+
+## Interface & Cable Diagnostics
+show interfaces status
+show interfaces GigabitEthernet1/0/1 transceiver
+test cable-diagnostics tdr interface GigabitEthernet1/0/1
+show cable-diagnostics tdr interface GigabitEthernet1/0/1
+
+## VLAN & Trunking
+vlan 10
+name USERS
+vlan 20
+name VOICE
+exit
+
+interface range GigabitEthernet1/0/1 - 1/0/24
+switchport mode access
+switchport access vlan 10
+exit
+
+interface GigabitEthernet1/0/48
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 10,20
+description UPLINK-CORE
+exit
+
+## Stack / Redundancy
+show switch
+show switch detail
+switch stack-member-number priority 15
+show switch stack-ports
+
+## Verification
+show platform hardware qfp active infrastructure summary
+show mac address-table dynamic
+show vlan brief
+show ip interface brief

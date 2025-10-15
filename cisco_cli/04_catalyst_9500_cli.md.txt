@@ -1,0 +1,49 @@
+# 04 - Catalyst 9500 (Layer 1 & Layer 2 Focus)
+
+## Physical & Uplink Checks
+show version
+show platform hardware
+show module
+show environment all
+
+## Interface diagnostics & optics
+show interfaces status
+show interfaces TenGigabitEthernet1/1/1 transceiver
+show interfaces TenGigabitEthernet1/1/1 counters errors
+test cable-diagnostics tdr interface TenGigabitEthernet1/1/1
+show cable-diagnostics tdr interface TenGigabitEthernet1/1/1
+
+## VLAN & Trunking
+vlan 10
+name USERS
+vlan 20
+name INFRA
+exit
+
+interface TenGigabitEthernet1/1/1
+description UPLINK-TO-DISTRIBUTION
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 10,20
+exit
+
+## STP Tuning
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10 priority 8192
+spanning-tree portfast default
+
+## EtherChannel
+interface TenGigabitEthernet1/1/2
+channel-group 10 mode active
+exit
+
+interface Port-channel10
+switchport mode trunk
+switchport trunk allowed vlan 10,20
+exit
+
+## Verification
+show running-config interface TenGigabitEthernet1/1/1
+show spanning-tree vlan 10
+show interfaces status
+show etherchannel summary

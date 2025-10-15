@@ -1,0 +1,46 @@
+# 01 - Basic Switch CLI (Generic, Non-Confidential)
+
+## Initial Setup
+enable
+configure terminal
+hostname SWITCH-DEMO
+no ip domain-lookup
+service password-encryption
+enable secret CLASS123
+banner motd ^C
+Welcome to the Demo Switch!
+^C
+
+## Interface Basics (Access Ports)
+interface range GigabitEthernet1/0/1 - 1/0/10
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+exit
+
+## Trunk Example
+interface GigabitEthernet1/0/48
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+switchport trunk native vlan 999
+description UPLINK-TO-DISTRO
+exit
+
+## Management SVI
+interface Vlan1
+ip address 192.0.2.2 255.255.255.0
+no shutdown
+ip default-gateway 192.0.2.1
+exit
+
+## Verification
+show version
+show running-config
+show vlan brief
+show interfaces status
+show ip interface brief
+show mac address-table
+show spanning-tree
+
+## Save config
+write memory

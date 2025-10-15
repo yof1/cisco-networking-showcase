@@ -1,0 +1,6 @@
+# Generic example device definitions (placeholders only)
+- device_type: cisco_ios
+  host: 192.0.2.10
+  username: admin
+  password: "REPLACE_ME"
+  secret: "REPLACE_ME"
